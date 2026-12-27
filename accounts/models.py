@@ -5,6 +5,10 @@ from django.contrib.auth.models import AbstractUser
 class RepairShop(models.Model):
     name = models.CharField("نام تعمیرگاه", max_length=100)
 
+    class Meta:
+        verbose_name = "تعمیرگاه"
+        verbose_name_plural = "تعمیرگاه‌ها"
+
     def __str__(self):
         return self.name
 

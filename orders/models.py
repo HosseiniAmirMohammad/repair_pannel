@@ -39,6 +39,8 @@ class Order(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "سفارش"
+        verbose_name_plural = "سفارش‌ها"
 
     def __str__(self):
-        return f"{self.customer_name} - {self.device}"
+        return f"{self.customer_name} - {self.car}"
