@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}پنل تعمیرگاه{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <header class="app-header">
+            <div class="container app-header__inner">
+                <a class="brand" href="{% url 'order_list' %}">پنل تعمیرگاه</a>
+                <div class="header-actions">
+                    <span class="user-name">{{ user.get_username }}</span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="button button--ghost" type="submit">خروج</button>
+                    </form>
+                </div>
+            </div>
+        </header>
+    {% endif %}
+    <main class="container app-main">
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert--success">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

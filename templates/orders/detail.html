@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}جزئیات سفارش #{{ order.pk }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'order_list' %}">← بازگشت به لیست سفارش‌ها</a>
+
+<section class="detail-layout">
+    <article class="panel detail-card">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">سفارش #{{ order.pk }}</p>
+                <h1>{{ order.customer_name }}</h1>
+            </div>
+            <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+
+        <dl class="detail-grid">
+            <div><dt>شماره موبایل</dt><dd class="ltr">{{ order.phone }}</dd></div>
+            <div><dt>مدل ماشین</dt><dd>{{ order.car }}</dd></div>
+            <div><dt>تاریخ ثبت</dt><dd>{{ order.created_at|date:"Y/m/d - H:i" }}</dd></div>
+            <div><dt>آخرین تغییر</dt><dd>{{ order.updated_at|date:"Y/m/d - H:i" }}</dd></div>
+            <div class="detail-grid__wide"><dt>دلیل خرابی</dt><dd>{{ order.problem|default:"ثبت نشده است." }}</dd></div>
+        </dl>
+    </article>
+
+    <aside class="panel status-panel">
+        <h2>تغییر وضعیت</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% if status_error %}
+                <div class="alert alert--error" role="alert">{{ status_error }}</div>
+            {% endif %}
+            <div class="field">
+                <label for="status">وضعیت فعلی را انتخاب کنید</label>
+                <select id="status" name="status" required>
+                    {% for value, label in statuses %}
+                        <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="button button--primary button--full" type="submit">ذخیره وضعیت</button>
+        </form>
+    </aside>
+</section>
+{% endblock %}

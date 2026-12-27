@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}لیست سفارش‌ها{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">مدیریت تعمیرگاه</p>
+        <h1>سفارش‌ها</h1>
+    </div>
+</section>
+
+<form class="filters" method="get" role="search">
+    <div class="field">
+        <label for="q">جستجو</label>
+        <input id="q" name="q" type="search" value="{{ q }}" placeholder="نام مشتری، شماره موبایل یا مدل ماشین">
+    </div>
+    <div class="field">
+        <label for="status">وضعیت سفارش</label>
+        <select id="status" name="status">
+            <option value="">همه وضعیت‌ها</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button class="button button--primary" type="submit">اعمال فیلتر</button>
+        {% if q or status %}
+            <a class="button button--secondary" href="{% url 'order_list' %}">پاک کردن فیلتر</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if orders %}
+    <div class="order-cards" aria-label="لیست سفارش‌ها">
+        {% for order in orders %}
+            <article class="order-card">
+                <div class="order-card__header">
+                    <div>
+                        <p class="order-card__label">سفارش #{{ order.pk }}</p>
+                        <h2>{{ order.customer_name }}</h2>
+                    </div>
+                    <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
+                </div>
+                <dl class="order-card__details">
+                    <div><dt>ماشین</dt><dd>{{ order.car }}</dd></div>
+                    <div><dt>موبایل</dt><dd class="ltr">{{ order.phone }}</dd></div>
+                    <div><dt>تاریخ ثبت</dt><dd>{{ order.created_at|date:"Y/m/d - H:i" }}</dd></div>
+                </dl>
+                <a class="button button--secondary button--full" href="{% url 'order_detail' pk=order.pk %}">مشاهده جزئیات</a>
+            </article>
+        {% endfor %}
+    </div>
+
+    <div class="table-wrap">
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th scope="col">شماره</th>
+                    <th scope="col">مشتری</th>
+                    <th scope="col">ماشین</th>
+                    <th scope="col">موبایل</th>
+                    <th scope="col">وضعیت</th>
+                    <th scope="col">تاریخ ثبت</th>
+                    <th scope="col"><span class="visually-hidden">جزئیات</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.pk }}</td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.car }}</td>
+                        <td class="ltr">{{ order.phone }}</td>
+                        <td><span class="status status--{{ order.status }}">{{ order.get_status_display }}</span></td>
+                        <td>{{ order.created_at|date:"Y/m/d - H:i" }}</td>
+                        <td><a class="table-link" href="{% url 'order_detail' pk=order.pk %}">جزئیات</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-state__icon" aria-hidden="true">؟</div>
+        <h2>سفارشی پیدا نشد</h2>
+        <p>عبارت جستجو یا وضعیت انتخاب‌شده را تغییر دهید.</p>
+        {% if q or status %}
+            <a class="button button--primary" href="{% url 'order_list' %}">پاک کردن فیلتر</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
