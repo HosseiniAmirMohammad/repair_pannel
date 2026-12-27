@@ -28,7 +28,7 @@ class Order(models.Model):
 
     customer_name = models.CharField("نام مشتری", max_length=100)
     phone = models.CharField("شماره موبایل", max_length=11)
-    car = models.CharField("مدل ماشین", max_length=100)
+    device = models.CharField("مدل گوشی", max_length=100)
     problem = models.TextField("دلیل خرابی")
     status = models.CharField(
         "وضعیت", max_length=20, choices=Status.choices, default=Status.RECEIVED
@@ -43,4 +43,4 @@ class Order(models.Model):
         verbose_name_plural = "سفارش‌ها"
 
     def __str__(self):
-        return f"{self.customer_name} - {self.car}"
+        return f"{self.customer_name} - {self.device}"

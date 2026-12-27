@@ -26,7 +26,7 @@ def normalize_order_search_fields(orders):
     replacements += [("ي", "ی"), ("ك", "ک")]
 
     normalized_fields = {}
-    for field in ("customer_name", "phone", "car"):
+    for field in ("customer_name", "phone", "device"):
         expression = F(field)
         for old, new in replacements:
             expression = Replace(expression, Value(old), Value(new))
@@ -45,7 +45,7 @@ def order_list(request):
         orders = orders.filter(
             Q(_normalized_customer_name__icontains=q)
             | Q(_normalized_phone__icontains=q)
-            | Q(_normalized_car__icontains=q)
+            | Q(_normalized_device__icontains=q)
         )
     if status:
         orders = orders.filter(status=status)

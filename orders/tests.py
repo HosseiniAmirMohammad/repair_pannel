@@ -23,16 +23,16 @@ class OrderShopIsolationTests(TestCase):
             shop=self.shop_a,
             customer_name="مشتری الف",
             phone="09120000001",
-            car="پژو",
-            problem="تست موتور",
+            device="آیفون 15",
+            problem="صفحه نمایش شکسته",
             status=Order.Status.PENDING,
         )
         self.order_b = Order.objects.create(
             shop=self.shop_b,
             customer_name="مشتری ب",
             phone="09120000002",
-            car="سمند",
-            problem="تست ترمز",
+            device="سامسونگ گلکسی S24",
+            problem="مشکل باتری",
             status=Order.Status.REPAIRING,
         )
         self.user_without_shop = User.objects.create_user(
@@ -111,16 +111,16 @@ class OrderSearchAndValidationTests(TestCase):
             shop=self.shop_a,
             customer_name="علي كیانی",
             phone="۰۹۱۲٥٠٠٠١٢٣",
-            car="پژو",
-            problem="تست موتور",
+            device="آیفون 15",
+            problem="صفحه نمایش شکسته",
             status=Order.Status.PENDING,
         )
         self.order_b = Order.objects.create(
             shop=self.shop_b,
             customer_name="علي كیانی",
             phone="09120000099",
-            car="سمند",
-            problem="تست ترمز",
+            device="سامسونگ گلکسی S24",
+            problem="مشکل باتری",
             status=Order.Status.REPAIRING,
         )
         self.user_without_shop = User.objects.create_user(
@@ -150,7 +150,7 @@ class OrderSearchAndValidationTests(TestCase):
             {"q": "۰۹۱۲", "status": Order.Status.PENDING},
         )
         self.assertContains(response, "علي")
-        self.assertNotContains(response, "سمند")
+        self.assertNotContains(response, "سامسونگ گلکسی S24")
 
     def test_user_without_shop_sees_no_orders(self):
         self.client.force_login(self.user_without_shop)

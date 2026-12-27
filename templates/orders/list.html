@@ -13,7 +13,7 @@
 <form class="filters" method="get" role="search">
     <div class="field">
         <label for="q">جستجو</label>
-        <input id="q" name="q" type="search" value="{{ q }}" placeholder="نام مشتری، شماره موبایل یا مدل ماشین">
+        <input id="q" name="q" type="search" value="{{ q }}" placeholder="نام مشتری، شماره موبایل یا مدل گوشی">
     </div>
     <div class="field">
         <label for="status">وضعیت سفارش</label>
@@ -44,7 +44,7 @@
                     <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
                 </div>
                 <dl class="order-card__details">
-                    <div><dt>ماشین</dt><dd>{{ order.car }}</dd></div>
+                    <div><dt>مدل گوشی</dt><dd>{{ order.device }}</dd></div>
                     <div><dt>موبایل</dt><dd class="ltr">{{ order.phone }}</dd></div>
                     <div><dt>تاریخ ثبت</dt><dd>{{ order.created_at|date:"Y/m/d - H:i" }}</dd></div>
                 </dl>
@@ -59,7 +59,7 @@
                 <tr>
                     <th scope="col">شماره</th>
                     <th scope="col">مشتری</th>
-                    <th scope="col">ماشین</th>
+                    <th scope="col">مدل گوشی</th>
                     <th scope="col">موبایل</th>
                     <th scope="col">وضعیت</th>
                     <th scope="col">تاریخ ثبت</th>
@@ -71,7 +71,7 @@
                     <tr>
                         <td>#{{ order.pk }}</td>
                         <td>{{ order.customer_name }}</td>
-                        <td>{{ order.car }}</td>
+                        <td>{{ order.device }}</td>
                         <td class="ltr">{{ order.phone }}</td>
                         <td><span class="status status--{{ order.status }}">{{ order.get_status_display }}</span></td>
                         <td>{{ order.created_at|date:"Y/m/d - H:i" }}</td>
