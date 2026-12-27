@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import Shop, User
+from .models import RepairShop, User
 
-admin.site.register(Shop)
+admin.site.register(RepairShop)
 
 
 @admin.register(User)

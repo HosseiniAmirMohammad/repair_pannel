@@ -3,7 +3,7 @@ import os
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from accounts.models import Shop, User
+from accounts.models import RepairShop, User
 from orders.models import Order
 
 DATA = {
@@ -49,7 +49,7 @@ class Command(BaseCommand):
         with transaction.atomic():
             start = 0
             for username, (shop_name, customers) in DATA.items():
-                shop, _ = Shop.objects.get_or_create(name=shop_name)
+                shop, _ = RepairShop.objects.get_or_create(name=shop_name)
 
                 if not User.objects.filter(username=username).exists():
                     User.objects.create_user(
@@ -64,7 +64,7 @@ class Command(BaseCommand):
                         shop=shop,
                         customer_name=name,
                         phone=f"0912000{idx:04d}",
-                        device=CARS[idx % len(CARS)],
+                        car=CARS[idx % len(CARS)],
                         problem=PROBLEMS[idx % len(PROBLEMS)],
                         status=STATUS[idx % len(STATUS)],
                     )
@@ -73,4 +73,4 @@ class Command(BaseCommand):
                 Order.objects.bulk_create(orders)
                 start += len(customers)
 
-        self.stdout.write(self.style.SUCCESS("داده‌های نمونه با موفقیت ایجاد شدند."))
+        self.stdout.write(self.style.SUCCESS("DATA SUCCESSFULLY CREATED"))
