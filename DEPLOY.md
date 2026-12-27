@@ -52,6 +52,25 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 
 هرگز کلید واقعی، رمز عبور یا دادهٔ محرمانه را در Git یا این مستند قرار ندهید.
 
+برای محدود کردن دامنه‌ها در production هم می‌توانید متغیرهای زیر را در محیط وب‌اپ تنظیم کنید:
+
+```text
+DJANGO_ALLOWED_HOSTS=amirhosseini.pythonanywhere.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://amirhosseini.pythonanywhere.com
+DJANGO_SECURE_SSL_REDIRECT=True
+```
+
+اگر پروژه ایمیل ارسال می‌کند، تنظیمات SMTP را هم در environment وب‌اپ ثبت کنید:
+
+```text
+DJANGO_EMAIL_HOST=smtp.example.com
+DJANGO_EMAIL_PORT=587
+DJANGO_EMAIL_HOST_USER=<نام‌کاربری SMTP>
+DJANGO_EMAIL_HOST_PASSWORD=<رمز SMTP>
+DJANGO_EMAIL_USE_TLS=True
+DJANGO_EMAIL_USE_SSL=False
+```
+
 ## تنظیم تب Web
 
 در تب **Web**:
